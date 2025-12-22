@@ -9,7 +9,7 @@ extern "C"
 #ifdef DEBUG
 #define DBG(a) a
 #else
-#define DBG(a)
+#define DBG(a) a
 #endif
 
 #define VISIBLE __attribute__((visibility("default")))

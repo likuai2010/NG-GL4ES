@@ -13,14 +13,15 @@ void glXStub(void* x, ...) {
     return;
 }
 void* gl4es_glXGetProcAddress(const char* name) __attribute__((visibility("default")));
+
+
 void* gl4es_glXGetProcAddress(const char* name) {
     void* proc = dlsym(RTLD_DEFAULT, (const char*)name);
-
+    DBG(SHUT_LOGD("[WARNING]get OpenGL function: %p", proc));
     if (!proc) {
         DBG(SHUT_LOGD("[WARNING] Failed to get OpenGL function: %s", (const char*)name));
         return NULL;
     }
-
     return proc;
 }
 #ifdef AMIGAOS4

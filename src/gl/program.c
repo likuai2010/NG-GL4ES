@@ -18,7 +18,7 @@
 #ifdef DEBUG
 #define DBG(a) a
 #else
-#define DBG(a)
+#define DBG(a) a
 #endif
 
 // KH Map implementations
@@ -55,7 +55,9 @@ void VISIBLE glBindFragDataLocation(GLuint program, GLuint colorNumber, const GL
         }
 
         char* searchStart = glprogram->last_frag->converted;
+        int matchCount = 0;
         while (regexec(&regex, searchStart, 1, pmatch, 0) == 0) {
+            matchCount++;
             size_t matchLen = pmatch[0].rm_eo - pmatch[0].rm_so;
             origin = (char*)malloc(matchLen + 1);
             if (!origin) {
@@ -100,7 +102,7 @@ void VISIBLE glBindFragDataLocation(GLuint program, GLuint colorNumber, const GL
             free(origin);
             free(result);
 
-            searchStart += pmatch[0].rm_eo;
+            searchStart += (pmatch[0].rm_eo + matchLen);
         }
 
         regfree(&regex);

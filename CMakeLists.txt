@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.10)
 
 project(ng_gl4es)
-
+set(CMAKE_BUILD_TYPE Debug)
 if (NOT CMAKE_BUILD_TYPE STREQUAL "Debug")
     include(CheckIPOSupported)
     check_ipo_supported(RESULT LTOSupported OUTPUT LTOError)
@@ -10,7 +10,7 @@ if (NOT CMAKE_BUILD_TYPE STREQUAL "Debug")
     endif()
 
     if (CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang|AppleClang")
-        add_compile_options(-g0 -O3 -ffunction-sections -fdata-sections)
+        add_compile_options(-g2 -O0 -ffunction-sections -fdata-sections)
         add_link_options(-Wl,--gc-sections)
     elseif (CMAKE_CXX_COMPILER_ID MATCHES "MSVC")
         add_compile_options(/O2 /GL)
@@ -47,17 +47,20 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fvisibility=hidden")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fvisibility=default")
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fPIC -DNO_GBM -DDEFAULT_ES=3 -fvisibility=hidden")
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fPIC -DNO_GBM -DDEFAULT_ES=3 -fvisibility=default")
 
 if(ANDROID)
     set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -DNOX11")
 endif()
 
-include_directories(${CMAKE_SOURCE_DIR}/include )
+if(OHOS)
+    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -DNOX11")
+endif()
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include )
 
 set(C_SRC_FILES
     src/gl/string_utils.c
@@ -137,7 +140,7 @@ set(C_SRC_FILES
     src/gl/samplers.c
 )
 
-if(NOT ANDROID)
+if(MACOS)
     list(APPEND C_SRC_FILES src/glx/glx.c)
 endif()
 
@@ -150,14 +153,14 @@ set(SRC_FILES ${CPP_SRC_FILES} ${C_SRC_FILES})
 
 add_library(ng_gl4es SHARED ${SRC_FILES})
 
-target_link_libraries(${CMAKE_PROJECT_NAME} PRIVATE
+target_link_libraries(ng_gl4es PRIVATE
     glslang::glslang
     spirv-cross-c
 )
 
 if(MACOS)
     # iOS
-    target_link_libraries(${CMAKE_PROJECT_NAME} PUBLIC
+    target_link_libraries(ng_gl4es PUBLIC
         "-F${CMAKE_SOURCE_DIR}/external"
         "-framework libEGL"
         "-framework libGLESv2"
@@ -168,12 +171,14 @@ if(MACOS)
 else()
 if(ANDROID)
     # Android
-    target_link_libraries(${CMAKE_PROJECT_NAME} PUBLIC
+    target_link_libraries(ng_gl4es PUBLIC
         android
         log
     )
 else()
-    # Nothing to link
+    target_link_libraries(ng_gl4es PUBLIC
+       libhilog_ndk.z.so
+   )
 endif()
 endif()
 
@@ -181,6 +186,6 @@ target_include_directories(ng_gl4es PUBLIC
     ${CMAKE_SOURCE_DIR}/include
 )
 
-set_target_properties(${CMAKE_PROJECT_NAME} PROPERTIES
-    LINK_FLAGS "-Wl,--strip-all"
-)
+#set_target_properties(ng_gl4es PROPERTIES
+#    LINK_FLAGS "-Wl,--strip-all"
+#)

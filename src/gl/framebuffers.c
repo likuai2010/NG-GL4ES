@@ -17,7 +17,7 @@
 #ifdef DEBUG
 #define DBG(a) a
 #else
-#define DBG(a)
+#define DBG(a) a
 #endif
 
 KHASH_MAP_IMPL_INT(renderbufferlist_t, glrenderbuffer_t*);

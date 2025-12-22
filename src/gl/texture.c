@@ -585,6 +585,7 @@ static void* swizzle_texture(GLsizei width, GLsizei height, GLenum* format, GLen
     GLenum dest_format = GL_RGBA;
     GLenum dest_type = GL_UNSIGNED_BYTE;
     int check = 1;
+    
     // compressed format are not handled here, so mask them....
     if (is_fake_compressed_rgb(intermediaryformat)) intermediaryformat = GL_RGB;
     if (is_fake_compressed_rgba(intermediaryformat)) intermediaryformat = GL_RGBA;
@@ -598,8 +599,9 @@ static void* swizzle_texture(GLsizei width, GLsizei height, GLenum* format, GLen
     //     convert = 1;
     //     check = 0;
     // } else
-
+    
     {
+        int is32F;
         if ((*type) == GL_HALF_FLOAT) (*type) = GL_HALF_FLOAT_OES; // the define is different between GL and GLES...
         switch (*format) {
         case GL_R:
@@ -739,7 +741,7 @@ static void* swizzle_texture(GLsizei width, GLsizei height, GLenum* format, GLen
         case GL_DEPTH24_STENCIL8:
         case GL_DEPTH_STENCIL:
             // if (hardext.depthtex && hardext.depthstencil) {
-            const int is32F = *format == GL_DEPTH32F_STENCIL8;
+            is32F = *format == GL_DEPTH32F_STENCIL8;
             *format = dest_format = GL_DEPTH_STENCIL;
             dest_type = is32F ? GL_FLOAT_32_UNSIGNED_INT_24_8_REV : GL_UNSIGNED_INT_24_8;
             //   check = 0;

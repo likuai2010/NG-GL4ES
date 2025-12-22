@@ -145,7 +145,7 @@ void GetHardwareExtensions(int notest) {
         }
         return;
     }
-#if defined(BCMHOST) && !defined(ANDROID)
+#if defined(BCMHOST) && !defined(ANDROID) && !defined(__OHOS__)
     rpi_init();
 #endif
 #ifdef NOEGL

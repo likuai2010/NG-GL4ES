@@ -406,7 +406,7 @@ void DeleteGBMWindow(void* win)
 {
 }
 
-#if !defined(NOEGL) && !defined(ANDROID)
+#if !defined(NOEGL) && !defined(ANDROID) && !defined(OHOS)
 int FindGBMConfig(EGLDisplay eglDisp, EGLConfig *configs, int numFounds)
 {
     return 0;

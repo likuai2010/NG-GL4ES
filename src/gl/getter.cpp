@@ -335,7 +335,6 @@ extern "C"
         } else {
             globals4es.esversion = globals4es.es * 100;
         }
-        init_internal_glDrawElementsBaseVertex();
         SHUT_LOGD("OpenGL ES Version: %s (%d)", ESVersion, globals4es.esversion);
         if (globals4es.esversion < 300) {
             SHUT_LOGD("OpenGL ES version is lower than 3.0! This version is not supported completely!");
