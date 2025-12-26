@@ -18,7 +18,7 @@
 #ifdef DEBUG
 #define DBG(a) a
 #else
-#define DBG(a) a
+#define DBG(a)
 #endif
 
 // KH Map implementations
